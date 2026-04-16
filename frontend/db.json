@@ -1,0 +1,20 @@
+{
+    
+  "properties": [
+    {
+      "id": 1,
+      "title": "Luxury Villa in Mumbai",
+      "price": "₹2 Cr",
+      "image": "https://via.placeholder.com/300",
+      "description": "3BHK villa with sea view"
+    },
+    {
+      "id": 2,
+      "title": "Apartment in Pune",
+      "price": "₹80 Lakh",
+      "image": "https://via.placeholder.com/300",
+      "description": "2BHK near IT park"
+    }
+  ]
+
+}

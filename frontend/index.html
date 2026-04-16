@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Realvine - Premium Real Estate Platform. Find your dream home effortlessly.">
+  <title>Realvine - Find Your Dream Home</title>
+  
+  <link rel="shortcut icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-wrapper">
+      <div class="container">
+        <div class="navbar-top">
+          <a href="#home" class="logo">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">Realvine</span>
+          </a>
+          <nav class="navbar" id="navbar">
+            <ul class="navbar-list">
+              <li><a href="#home" class="nav-link">Home</a></li>
+              <li><a href="#properties" class="nav-link">Properties</a></li>
+              <li><a href="#about" class="nav-link">About</a></li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Dark Mode">
+              <span class="icon">🌙</span>
+            </button>
+            <button class="icon-btn wishlist-btn" id="wishlistBtn" aria-label="View wishlist" title="Wishlist">
+              <span class="icon">❤️</span>
+              <span class="wishlist-count" id="wishlistCount">0</span>
+            </button>
+            <button class="btn-small" id="dashboardBtn" style="display: none;">👤 Dashboard</button>
+            <button class="btn-small" id="loginBtn">🔓 Login</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Find Your <span class="highlight">Dream Home</span></h1>
+          <p class="hero-subtitle">Discover premium properties with zero agent commissions</p>
+          <div class="search-section">
+            <div class="search-wrapper">
+              <input type="text" id="searchInput" class="search-input" placeholder="Search by location, name..." autocomplete="off">
+              <button id="searchBtn" class="search-btn" aria-label="Search">🔍</button>
+              <div class="search-suggestions" id="searchSuggestions"></div>
+              <div class="keyboard-hint" id="keyboardHint">
+                <span class="hint-key">/</span> Search
+              </div>
+            </div>
+            <div class="filters-wrapper">
+              <select id="categoryFilter" class="filter-select">
+                <option value="">All Categories</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="villa">Villa</option>
+                <option value="townhouse">Townhouse</option>
+              </select>
+              <select id="priceFilter" class="filter-select">
+                <option value="">All Prices</option>
+                <option value="0-500000">Under $500k</option>
+                <option value="500000-1000000">$500k - $1M</option>
+                <option value="1000000-2000000">$1M - $2M</option>
+                <option value="2000000-5000000">$2M - $5M</option>
+                <option value="5000000">$5M+</option>
+              </select>
+              <select id="sortBy" class="filter-select">
+                <option value="newest">Latest</option>
+                <option value="pricelow">Price: Low to High</option>
+                <option value="pricehigh">Price: High to Low</option>
+                <option value="popular">Most Popular</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+              <button class="btn-secondary" id="resetFilters">Reset Filters</button>
+              <button class="btn-secondary" id="compareBtn" title="Compare properties">🔗 Compare</button>
+              <button class="btn-secondary" id="exportBtn" title="Export properties">📥 Export</button>
+              <span class="filter-badge" id="filterBadge"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="properties-section" id="properties">
+    <div class="container">
+      <h2 class="section-title">Featured Properties</h2>
+      <p class="section-subtitle">Handpicked premium listings just for you</p>
+      <div class="loading-state" id="loadingState" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading properties...</p>
+      </div>
+      <div class="no-results-state" id="noResultsState" style="display: none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No Properties Found</h3>
+        <p>Try adjusting your filters or search term</p>
+      </div>
+      <div class="properties-grid" id="propertiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard-section" id="dashboardSection" style="display: none;">
+    <div class="container">
+      <div id="dashboardContent"></div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-wrapper">
+        <div class="about-image">
+          <img src="./assets/images/about-banner.jpg" alt="About Realvine - Premium Real Estate Platform" loading="lazy">
+        </div>
+        <div class="about-content">
+          <h2 class="section-title">About Realvine</h2>
+          <p class="about-description">
+            Realvine is a cutting-edge real estate platform designed to revolutionize how buyers, sellers, and renters connect in the modern market. Built with the latest web technologies and user experience best practices, Realvine eliminates unnecessary intermediaries and commission fees, putting power directly in your hands.
+          </p>
+          <p class="about-description">
+            Our platform leverages AI-powered search, comprehensive property databases, and secure transaction systems to ensure you find your perfect property quickly and safely. Whether you're a first-time homebuyer, experienced investor, or property developer, Realvine provides the tools you need.
+          </p>
+          <h3 class="about-subtitle">Why Choose Realvine?</h3>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">💎</div>
+              <h4>Premium Curated Properties</h4>
+              <p>Every listing verified & authenticated by our expert team</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🔒</div>
+              <h4>Bank-Level Security</h4>
+              <p>End-to-end encrypted transactions with buyer protection</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💰</div>
+              <h4>Zero Commission</h4>
+              <p>Direct peer-to-peer dealings, no hidden fees or markup</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h4>Lightning-Fast Deals</h4>
+              <p>Average transaction closed in 14 days, not 90</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📱</div>
+              <h4>Mobile-First Experience</h4>
+              <p>Seamless browsing and transactions on any device</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🌍</div>
+              <h4>Global Marketplace</h4>
+              <p>Access properties worldwide with multi-currency support</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-content">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Have questions? We're here to help 24/7</p>
+          <div class="contact-info">
+            <div class="info-item">
+              <span class="info-icon">📞</span>
+              <div class="info-text">
+                <strong>Phone</strong>
+                <p>+1 (555) 123-4567</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📧</span>
+              <div class="info-text">
+                <strong>Email</strong>
+                <p>support@realvine.com</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div class="info-text">
+                <strong>Address</strong>
+                <p>123 Property Blvd, NY 10001</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required class="form-input">
+            <span class="error-message" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required class="form-input">
+            <span class="error-message" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" class="form-input">
+            <span class="error-message" id="phoneError"></span>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required class="form-input">
+              <option value="">Select a subject...</option>
+              <option value="property_inquiry">Property Inquiry</option>
+              <option value="selling_property">Selling a Property</option>
+              <option value="technical_support">Technical Support</option>
+              <option value="partnership">Partnership Opportunity</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-message" id="subjectError"></span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help..." rows="5" required class="form-input"></textarea>
+            <span class="error-message" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn-primary form-submit-btn">Send Message</button>
+          <p class="form-privacy">We respect your privacy. Your message will be handled securely.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Realvine. All rights reserved.</p>
+      <p>Designed with ❤️ | Production Ready</p>
+    </div>
+  </footer>
+
+  <!-- Overlay background for modals -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <div class="modal" id="propertyModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="image-slider-container">
+        <div class="image-slider" id="imageSlider"></div>
+        <button class="slider-nav prev" id="sliderPrev" aria-label="Previous image">‹</button>
+        <button class="slider-nav next" id="sliderNext" aria-label="Next image">›</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+      <div class="property-details">
+        <div class="detail-header">
+          <h2 id="modalTitle"></h2>
+          <button class="wishlist-toggle" id="modalWishlistBtn" aria-label="Add to wishlist">❤️</button>
+        </div>
+        <div class="detail-price">
+          <span class="price-label">Price</span>
+          <span class="price-value" id="modalPrice"></span>
+        </div>
+        <div class="detail-location">
+          <span>📍</span>
+          <span id="modalLocation"></span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item"><span class="detail-icon">📐</span><span><strong id="modalArea"></strong> sqft</span></div>
+          <div class="detail-item"><span class="detail-icon">🛏️</span><span><strong id="modalBeds"></strong> Beds</span></div>
+          <div class="detail-item"><span class="detail-icon">🚿</span><span><strong id="modalBaths"></strong> Baths</span></div>
+          <div class="detail-item"><span class="detail-icon">🅿️</span><span><strong id="modalParking"></strong> Parking</span></div>
+        </div>
+        <div class="detail-description">
+          <h3>Description</h3>
+          <p id="modalDescription"></p>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-primary" id="contactAgentBtn">Contact Agent</button>
+          <button class="btn-secondary" id="scheduleViewBtn">Schedule View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="wishlistModal">
+    <div class="modal-content wishlist-modal-content">
+      <button class="modal-close" id="wishlistModalClose" aria-label="Close">&times;</button>
+      <h2>My Wishlist</h2>
+      <div class="wishlist-container" id="wishlistContainer"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modals -->
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content auth-modal-content">
+      <button class="modal-close" id="loginModalClose" aria-label="Close">&times;</button>
+      <h2>Login to Realvine</h2>
+      <form id="loginForm" class="auth-form">
+        <div id="loginStep1" class="step-panel active-step">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required>
+          </div>
+          <button type="button" id="nextStepBtn" class="btn-primary" style="width: 100%;">Next</button>
+        </div>
+        <div id="loginStep2" class="step-panel" style="display: none;">
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" id="backToStep1Btn" class="btn-secondary" style="flex: 1;">Back</button>
+            <button type="submit" class="btn-primary" style="flex: 1;">Login</button>
+          </div>
+        </div>
+      </form>
+      <p class="auth-switch">Don't have an account? <button id="switchToRegister" class="link-btn">Register here</button></p>
+      <div class="demo-hint">
+        <strong>Demo Account:</strong><br>
+        Email: demo@realvine.com<br>
+        Password: demo123
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content auth-modal-content">
+      <button class="modal-close" id="registerModalClose" aria-label="Close">&times;</button>
+      <h2>Create Your Account</h2>
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Min 6 characters" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <button id="switchToLogin" class="link-btn">Login here</button></p>
+    </div>
+  </div>
+
+  <!-- Comparison Modal -->
+  <div class="modal" id="comparisonModal">
+    <div class="modal-content comparison-modal-content">
+      <button class="modal-close" id="comparisonModalClose" aria-label="Close">&times;</button>
+      <h2>Compare Properties</h2>
+      <div class="comparison-container" id="comparisonContainer"></div>
+      <div class="comparison-empty" id="comparisonEmpty" style="display: none;">
+        <p>Add up to 3 properties to compare</p>
+      </div>
+      <button class="btn-secondary" id="clearComparison">Clear All</button>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-content shortcuts-modal-content">
+      <button class="modal-close" id="shortcutsModalClose" aria-label="Close">&times;</button>
+      <h2>⌨️ Keyboard Shortcuts</h2>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item">
+          <span class="shortcut-key">/</span>
+          <span class="shortcut-desc">Focus search</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">C</span>
+          <span class="shortcut-desc">Compare properties</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">W</span>
+          <span class="shortcut-desc">Toggle wishlist</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">E</span>
+          <span class="shortcut-desc">Export properties</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">R</span>
+          <span class="shortcut-desc">Reset filters</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">D</span>
+          <span class="shortcut-desc">Dark mode toggle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
