@@ -949,6 +949,14 @@ const initKeyboardShortcuts = () => {
   const shortcutsModalClose = elements.shortcutsModalClose;
 
   document.addEventListener('keydown', (e) => {
+    // Prevent keyboard shortcuts when user is typing in input/textarea fields
+    const activeElement = document.activeElement;
+    if (activeElement.tagName === 'INPUT' || 
+        activeElement.tagName === 'TEXTAREA' ||
+        activeElement.contentEditable === 'true') {
+      return;
+    }
+
     // "/" - Focus search
     if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
